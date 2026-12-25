@@ -1,0 +1,3 @@
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px; border-bottom: 1px solid #ddd; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; }
+.actif { font-weight: bold; }

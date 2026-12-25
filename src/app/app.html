@@ -1,2 +1,11 @@
-<h1>EventHub</h1>
-<router-outlet />
+<app-en-tete />
+
+<main>
+  <router-outlet />
+</main>
+
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <p>...</p>
+}
