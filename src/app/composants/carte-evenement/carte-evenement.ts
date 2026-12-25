@@ -2,10 +2,10 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Evenement } from '../../modeles/evenement';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
-
+import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 @Component({
   selector: 'app-carte-evenement',
-  imports: [DatePipe, BadgeCategorie],
+    imports: [DatePipe, BadgeCategorie, EtatPlacesPipe],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css',
 })
