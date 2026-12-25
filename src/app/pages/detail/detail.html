@@ -1,1 +1,23 @@
-<p>detail works!</p>
+<a routerLink="/evenements">← Retour à la liste</a>
+
+@if (evenement(); as e) {
+  <h2>{{ e.titre }}</h2>
+  <app-badge-categorie [categorie]="e.categorie" />
+  <p>{{ e.description }}</p>
+  <p>Club : {{ e.club }}</p>
+  <p>Date : {{ e.date | date: 'EEE d MMM y, HH:mm' }}</p>
+  <p>Lieu : {{ e.lieu }}</p>
+  <p>{{ e.gratuit ? 'Gratuit' : 'Payant' }}</p>
+
+  <progress [value]="e.placesReservees" [max]="e.capacite"></progress>
+  <p>{{ e.placesReservees }} / {{ e.capacite }} places réservées</p>
+  <p>{{ e.capacite - e.placesReservees | etatPlaces }}</p>
+
+  @if (dejaInscrit()) {
+    <p><strong>Vous êtes déjà inscrit</strong></p>
+  } @else if (!estTermine(e.date) && e.placesReservees < e.capacite) {
+    <a [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+  }
+} @else {
+  <p>Événement introuvable</p>
+}

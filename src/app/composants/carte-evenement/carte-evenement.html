@@ -1,4 +1,4 @@
-<article class="carte" [class.termine]="termine()">
+<article class="carte" [class.termine]="termine()" [routerLink]="['/evenements', evenement().id]">
   <app-badge-categorie [categorie]="evenement().categorie" />
   <h2>{{ evenement().titre }}</h2>
   <p>{{ evenement().club }}</p>
@@ -10,5 +10,5 @@
     <strong>Terminé</strong>
   }
 
-  <button type="button" (click)="favori.emit(evenement().id)">Ajouter aux favoris</button>
+    <button type="button" (click)="$event.stopPropagation(); favori.emit(evenement().id)">Ajouter aux favoris</button>
 </article>

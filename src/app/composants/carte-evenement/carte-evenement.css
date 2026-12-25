@@ -1,3 +1,4 @@
 .carte { border: 1px solid #ddd; border-radius: 8px; padding: 16px; height: 100%; box-sizing: border-box; }
+.carte { cursor: pointer; }
 .termine { opacity: 0.5; background: #eee; }
 button { display: block; margin-top: 10px; cursor: pointer; }

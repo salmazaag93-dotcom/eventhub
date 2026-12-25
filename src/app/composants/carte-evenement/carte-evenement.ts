@@ -3,9 +3,11 @@ import { Component, computed, input, output } from '@angular/core';
 import { Evenement } from '../../modeles/evenement';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
+import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-carte-evenement',
-    imports: [DatePipe, BadgeCategorie, EtatPlacesPipe],
+  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlacesPipe],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css',
 })
