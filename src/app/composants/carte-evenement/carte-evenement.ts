@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Evenement } from '../../modeles/evenement';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
-import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
+import { EtatPlacesPipe } from '../../pipes/etat-places';
 import { RouterLink } from '@angular/router';
 
 @Component({
