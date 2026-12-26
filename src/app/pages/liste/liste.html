@@ -1,9 +1,12 @@
-<p>Favoris : {{ favoris().length }}</p>
+@if (session.connecte()) {
+  <p>Favoris : {{ favoris().length }}</p>
+}
 
 <div class="filtres">
-  <input type="text" placeholder="Rechercher un titre ou un club" [(ngModel)]="recherche" />
+  <input #champ type="text" placeholder="Rechercher un titre ou un club"
+         [value]="recherche()" (input)="recherche.set(champ.value)" />
 
-  <select [(ngModel)]="categorie">
+  <select #choixCategorie (change)="categorie.set($any(choixCategorie.value))">
     <option value="toutes">Toutes</option>
     <option value="atelier">Atelier</option>
     <option value="conference">Conférence</option>
@@ -11,7 +14,7 @@
     <option value="sortie">Sortie</option>
   </select>
 
-  <select [(ngModel)]="tri">
+  <select #choixTri (change)="tri.set($any(choixTri.value))">
     <option value="date-asc">Date croissante</option>
     <option value="date-desc">Date décroissante</option>
     <option value="places">Places restantes</option>

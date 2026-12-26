@@ -18,9 +18,7 @@ export class Evenements {
   }
 
   modifierPlaces(id: number, difference: number): void {
-    this._liste.update(liste =>
-      liste.map(e =>
-        e.id === id ? { ...e, placesReservees: e.placesReservees + difference } : e
+    this._liste.update(liste => liste.map(e => e.id === id ? { ...e, placesReservees: e.placesReservees + difference } : e
       )
     );
   }
